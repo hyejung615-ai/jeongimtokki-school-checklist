@@ -79,18 +79,22 @@ a{color:inherit}
 .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#F6C3CE,#E88FA2);transition:width .3s ease}
 
 /* ---------- Tabs ---------- */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
 .tab{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-width:0;width:100%;white-space:nowrap;
   border:1px solid var(--line);background:#fff;color:var(--ink-soft);
-  font-size:13.5px;font-weight:700;padding:9px 13px;border-radius:999px;cursor:pointer;
+  font-size:13px;font-weight:700;padding:9px 6px;border-radius:14px;cursor:pointer;
   transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
 }
-.tab .tab-count{font-size:11px;font-weight:700;color:var(--muted);background:#FBF1E7;border-radius:999px;padding:1px 7px}
+.tab .tab-emoji{font-size:13px}
+.tab .tab-count{font-size:11px;font-weight:700;color:var(--muted);background:#FBF1E7;border-radius:999px;padding:1px 6px;flex:0 0 auto}
 .tab.active{background:var(--ink);border-color:var(--ink);color:#FFF8EF;box-shadow:0 4px 12px rgba(78,59,44,.22)}
 .tab.active .tab-count{background:rgba(255,248,239,.2);color:#FFEDE2}
 .tab:focus-visible{outline:2px solid var(--pink-strong);outline-offset:2px}
+@media (max-width:460px){
+  .tab .tab-emoji{display:none}
+}
 
 /* ---------- Controls ---------- */
 .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
@@ -259,10 +263,10 @@ a{color:inherit}
   </div>
 
   <nav class="tabs" role="tablist" aria-label="준비물 분류">
-    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="all">전체 <span class="tab-count">0/0</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="winter">❄️ 겨울방학 <span class="tab-count">0/0</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="school">🎒 새학기 문구·가방 <span class="tab-count">0/0</span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="life">🧣 겨울·생활 <span class="tab-count">0/0</span></button>
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="all"><span class="tab-label">전체</span><span class="tab-count">0/0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="winter"><span class="tab-emoji" aria-hidden="true">❄️</span><span class="tab-label">겨울방학</span><span class="tab-count">0/0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="school"><span class="tab-emoji" aria-hidden="true">🎒</span><span class="tab-label">새학기 문구·가방</span><span class="tab-count">0/0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="life"><span class="tab-emoji" aria-hidden="true">🧣</span><span class="tab-label">겨울·생활</span><span class="tab-count">0/0</span></button>
   </nav>
 
   <div class="controls">
