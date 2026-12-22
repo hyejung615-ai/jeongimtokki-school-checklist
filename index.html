@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정임토끼 새학기·겨울방학 준비물 체크리스트 🐰</title>
+<meta name="description" content="겨울방학과 새학기 준비물을 하나씩 체크하고, 안 챙긴 것만 모아 볼 수 있는 정임토끼의 준비물 체크리스트.">
+<meta name="theme-color" content="#FFF8EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="정임토끼 체크리스트">
+<meta property="og:title" content="🐰 정임토끼 새학기·겨울방학 준비물 체크리스트">
+<meta property="og:description" content="잊지 말고 하나씩 챙겨요, 깡충깡충! 체크 상태는 자동 저장돼요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyejung615-ai.github.io/jeongimtokki-school-checklist/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐰%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FFF8EF;
+  --cream-2:#FDF1E4;
+  --card:#FFFFFF;
+  --ink:#4E3B2C;
+  --ink-soft:#7C6654;
+  --muted:#A99A8A;
+  --pink:#F3B7C2;
+  --pink-strong:#E88FA2;
+  --pink-soft:#FCE8EC;
+  --brown:#8A6A52;
+  --line:#F1E3D4;
+  --shadow:0 6px 20px rgba(138,106,82,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.5;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(520px 320px at 85% -60px, rgba(247,198,206,.42), transparent 70%),
+    radial-gradient(420px 300px at -40px 8%, rgba(250,226,200,.55), transparent 70%),
+    var(--cream);
+}
+button{font-family:inherit}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* ---------- Hero ---------- */
+.hero{padding:30px 4px 14px;text-align:center}
+.hero-badge{
+  width:76px;height:76px;margin:0 auto 12px;border-radius:50%;
+  background:linear-gradient(145deg,#FFFFFF,#FDE3E8);
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  box-shadow:0 10px 24px rgba(232,143,162,.25), inset 0 0 0 1px #F8D3DA;
+}
+.hero-kicker{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--pink-strong)}
+.hero h1{margin:0;font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.hero-desc{margin:10px 0 0;font-size:14px;color:var(--ink-soft)}
+
+/* ---------- Sticky progress ---------- */
+.progress-wrap{
+  position:sticky;top:0;z-index:30;
+  margin:6px -16px 12px;padding:11px 16px 12px;
+  background:rgba(255,248,239,.93);
+  border-bottom:1px solid rgba(241,227,212,.95);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.progress-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;font-weight:800}
+.progress-track{height:10px;border-radius:999px;background:#F3E4D6;overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#F6C3CE,#E88FA2);transition:width .3s ease}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  font-size:13.5px;font-weight:700;padding:9px 13px;border-radius:999px;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
+}
+.tab .tab-count{font-size:11px;font-weight:700;color:var(--muted);background:#FBF1E7;border-radius:999px;padding:1px 7px}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#FFF8EF;box-shadow:0 4px 12px rgba(78,59,44,.22)}
+.tab.active .tab-count{background:rgba(255,248,239,.2);color:#FFEDE2}
+.tab:focus-visible{outline:2px solid var(--pink-strong);outline-offset:2px}
+
+/* ---------- Controls ---------- */
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;user-select:none;-webkit-user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch-track{position:relative;width:42px;height:24px;border-radius:999px;background:#EDDCCB;transition:background .18s;flex:0 0 auto}
+.switch-track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s}
+.switch input:checked + .switch-track{background:var(--pink-strong)}
+.switch input:checked + .switch-track::after{transform:translateX(18px)}
+.switch input:focus-visible + .switch-track{outline:2px solid var(--pink-strong);outline-offset:2px}
+.action-row{display:flex;gap:8px}
+.btn{
+  font-weight:700;font-size:13.5px;border-radius:999px;padding:10px 14px;
+  border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--pink-strong);outline-offset:2px}
+.btn-primary{background:var(--pink-strong);color:#fff;box-shadow:0 6px 14px rgba(232,143,162,.35)}
+.btn-primary:active{background:#DE7E93}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-soft)}
+.btn-add{background:var(--ink);color:#FFF8EF;padding:11px 16px}
+.btn-add:active{background:#3E2E22}
+
+/* ---------- Add form ---------- */
+.add-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 12px 12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.add-label{display:block;font-size:12.5px;font-weight:800;color:var(--brown);margin:0 2px 8px}
+.add-row{display:flex;gap:8px}
+.add-row input[type=text]{
+  flex:1 1 auto;min-width:0;font-family:inherit;font-size:15px;padding:11px 12px;
+  border-radius:12px;border:1px solid #EAD8C7;background:#FFFCF8;color:var(--ink);outline:none;
+}
+.add-row input[type=text]::placeholder{color:#C2B2A2}
+.add-row input[type=text]:focus{border-color:var(--pink-strong);box-shadow:0 0 0 3px rgba(232,143,162,.18);background:#fff}
+.cat-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.cat-chip{position:relative;cursor:pointer}
+.cat-chip input{position:absolute;opacity:0;width:0;height:0}
+.cat-chip span{
+  display:inline-block;font-size:12px;font-weight:700;color:var(--ink-soft);
+  border:1px solid var(--line);background:#FFFCF8;border-radius:999px;padding:5px 10px;transition:.15s;
+}
+.cat-chip input:checked + span{background:var(--pink-soft);border-color:#F2BDC9;color:#B05569}
+.cat-chip input:focus-visible + span{outline:2px solid var(--pink-strong);outline-offset:2px}
+
+/* ---------- List ---------- */
+.cat{margin-bottom:6px}
+.cat-head{display:flex;align-items:center;gap:7px;margin:16px 2px 8px;font-size:15px;font-weight:800;color:var(--ink)}
+.cat-head .cat-emoji{font-size:17px}
+.cat-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--brown);background:#FBF0E5;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{
+  display:flex;flex-direction:column;gap:6px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;
+  box-shadow:0 2px 8px rgba(138,106,82,.05);transition:background .15s,border-color .15s;
+}
+.item.done{background:#FFFAF5;border-color:#F3E6D9}
+.item-row{display:flex;align-items:flex-start;gap:10px}
+.item-main{flex:1 1 auto;min-width:0;display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.item-check{
+  appearance:none;-webkit-appearance:none;
+  width:24px;height:24px;flex:0 0 24px;margin:0;
+  border:2px solid #E4CDBC;border-radius:8px;background:#fff;
+  display:grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.item-check::before{
+  content:"";width:12px;height:7px;margin-top:-2px;
+  border-left:3px solid #fff;border-bottom:3px solid #fff;
+  transform:rotate(-45deg) scale(0);transition:transform .15s;
+}
+.item-check:checked{background:var(--pink-strong);border-color:var(--pink-strong)}
+.item-check:checked::before{transform:rotate(-45deg) scale(1)}
+.item-check:focus-visible{outline:2px solid var(--pink-strong);outline-offset:2px}
+.item-title{font-size:15px;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;padding-top:1px}
+.item.done .item-title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(232,143,162,.7);text-decoration-thickness:2px}
+.item-link{
+  align-self:flex-start;margin-left:34px;display:inline-flex;align-items:center;gap:3px;
+  font-size:12px;font-weight:700;color:var(--brown);background:#FBF0E5;border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px;text-decoration:none;white-space:nowrap;width:fit-content;
+}
+.item-link::after{content:"→";font-size:11px}
+.item-link:active{background:#F5E3D1}
+.item-del{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
+  background:#FFFDFB;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;margin-top:-2px;
+}
+.item-del:active{background:#FBEDE2;color:#B05569}
+.item-del:focus-visible{outline:2px solid var(--pink-strong);outline-offset:2px}
+
+.empty{
+  margin:18px 0 8px;padding:26px 16px;text-align:center;
+  border:1.5px dashed #E7D3C0;border-radius:16px;color:var(--ink-soft);font-size:14px;
+  background:rgba(255,255,255,.6);
+}
+.empty .empty-emoji{display:block;font-size:26px;margin-bottom:6px}
+.empty strong{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+
+/* ---------- Related posts & footer ---------- */
+.footer{margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:800}
+.card > p.lead{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
+.post-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.post-list li + li{border-top:1px dashed #F0E1D1}
+.post-list a{
+  display:flex;gap:8px;align-items:flex-start;text-decoration:none;
+  padding:10px 2px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.45;
+}
+.post-list a::before{content:"🐰";font-size:13px;line-height:1.5;flex:0 0 auto}
+.post-list a:active{color:var(--brown)}
+.posts-note{margin:8px 2px 0;font-size:12px;color:var(--muted)}
+
+.social{
+  display:flex;align-items:center;gap:11px;text-decoration:none;
+  border-radius:16px;padding:12px 13px;margin-bottom:8px;
+  border:1px solid var(--line);background:#FFFBF6;color:var(--ink);
+}
+.social.blog{background:linear-gradient(135deg,#FDE9ED,#FFF7EE);border-color:#F8D6DC}
+.social .ico{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 2px 6px rgba(138,106,82,.08);flex:0 0 auto}
+.social strong{display:block;font-size:14.5px;font-weight:800}
+.social small{display:block;font-size:12px;color:var(--ink-soft)}
+.social .arrow{margin-left:auto;color:var(--pink-strong);font-weight:800}
+.social:active{transform:scale(.99)}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.social-row .social{margin:0;padding:10px 11px;gap:9px}
+.social-row .ico{width:34px;height:34px;font-size:16px;border-radius:10px}
+.social-row strong{font-size:13.5px}
+.social-row small{font-size:11px}
+.foot{margin:18px 0 8px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);
+  background:rgba(78,59,44,.95);color:#FFF8EF;font-size:13.5px;font-weight:600;
+  padding:11px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(78,59,44,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:480px){
+  .hero h1{font-size:29px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-badge" aria-hidden="true">🐰</div>
+    <p class="hero-kicker">정임토끼의 준비물 노트</p>
+    <h1>새학기·겨울방학<br>준비물 체크리스트</h1>
+    <p class="hero-desc">하나씩 체크하며 잊지 말고 챙겨요. 깡충깡충! 🐰</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-head">
+      <span id="progressText">전체 0개 중 0개 완료 · 0%</span>
+    </div>
+    <div class="progress-track" id="progressTrack" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="준비물 분류">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="all">전체 <span class="tab-count">0/0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="winter">❄️ 겨울방학 <span class="tab-count">0/0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="school">🎒 새학기 문구·가방 <span class="tab-count">0/0</span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="life">🧣 겨울·생활 <span class="tab-count">0/0</span></button>
+  </nav>
+
+  <div class="controls">
+    <label class="switch">
+      <input type="checkbox" id="hideChecked">
+      <span class="switch-track" aria-hidden="true"></span>
+      <span>안 챙긴 것만 보기</span>
+    </label>
+    <div class="action-row">
+      <button type="button" id="copyBtn" class="btn btn-primary">📋 결과 복사하기</button>
+      <button type="button" id="resetBtn" class="btn btn-ghost">초기화</button>
+    </div>
+  </div>
+
+  <form id="addForm" class="add-card" autocomplete="off">
+    <label class="add-label" for="addInput">우리 학교 준비물 직접 추가</label>
+    <div class="add-row">
+      <input id="addInput" type="text" maxlength="40" placeholder="예: 줄넘기, 이름표" enterkeyhint="done">
+      <button type="submit" class="btn btn-add">추가</button>
+    </div>
+    <div class="cat-pick" role="radiogroup" aria-label="추가할 탭 선택">
+      <label class="cat-chip"><input type="radio" name="addCat" value="winter"><span>❄️ 겨울방학</span></label>
+      <label class="cat-chip"><input type="radio" name="addCat" value="school" checked><span>🎒 새학기 문구·가방</span></label>
+      <label class="cat-chip"><input type="radio" name="addCat" value="life"><span>🧣 겨울·생활</span></label>
+    </div>
+  </form>
+
+  <main id="listHost" aria-live="polite"></main>
+
+  <div id="emptyMsg" class="empty" hidden>
+    <span class="empty-emoji" id="emptyEmoji">🎉</span>
+    <strong id="emptyTitle">안 챙긴 준비물이 없어요!</strong>
+    <span id="emptyDesc">전부 챙겼어요. 깡충깡충!</span>
+  </div>
+
+  <footer class="footer">
+    <section class="card" aria-label="정임토끼 블로그 관련 글">
+      <h2>🐰 정임토끼가 알려 주는 준비물 팁</h2>
+      <p class="lead">아래 글은 공개된 끈기키우기 블로그 글과 바로 이어져요.</p>
+      <ul class="post-list">
+        <li><a href="https://perseverance-growth.tistory.com/149" target="_blank" rel="noopener noreferrer">초등 여아 신학기 준비물, 산리오 캐릭터 문구세트로 필통과 필기구 한 번에</a></li>
+        <li><a href="https://perseverance-growth.tistory.com/147" target="_blank" rel="noopener noreferrer">초등 여아 겨울방학 집콕 놀이, 비즈·키링 만들기 DIY 세트 추천</a></li>
+        <li><a href="https://perseverance-growth.tistory.com/148" target="_blank" rel="noopener noreferrer">초등 여아 다이어리 꾸미기 세트 추천, 새해 기록 습관 길러 주는 다꾸 선물</a></li>
+        <li><a href="https://perseverance-growth.tistory.com/143" target="_blank" rel="noopener noreferrer">겨울 캠핑 옷차림, 몇 겹 입어야 할까요?</a></li>
+        <li><a href="https://perseverance-growth.tistory.com/140" target="_blank" rel="noopener noreferrer">가습기 물 매일 갈아야 하나요? 세척 주기부터 봐요</a></li>
+        <li><a href="https://perseverance-growth.tistory.com/163" target="_blank" rel="noopener noreferrer">쿠팡에서 데려온 치이카와 먼작귀 마카롱 피규어, 우사기 실물 내돈내산 후기</a></li>
+      </ul>
+      <p class="posts-note">새 글이 올라오면 끈기키우기 블로그에서 제일 먼저 만나요.</p>
+    </section>
+
+    <section class="card" aria-label="정임토끼 채널 바로가기">
+      <h2>끈기키우기와 연결하기</h2>
+      <p class="lead">생활정보·캠핑·준비물 꿀팁을 차곡차곡 모아 두었어요.</p>
+      <a class="social blog" href="https://perseverance-growth.tistory.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">📚</span>
+        <span><strong>끈기키우기 블로그</strong><small>티스토리 · 생활정보 &amp; 캠핑 노트</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="social-row">
+        <a class="social" href="https://www.instagram.com/jeongimtokki/" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true">📸</span>
+          <span><strong>인스타그램</strong><small>@jeongimtokki</small></span>
+        </a>
+        <a class="social" href="https://www.threads.com/@jeongimtokki" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true">🧵</span>
+          <span><strong>스레드</strong><small>@jeongimtokki</small></span>
+        </a>
+      </div>
+    </section>
+
+    <p class="foot">🐰 정임토끼 · 끈기키우기<br>체크 상태와 직접 추가한 항목은 이 기기에만 저장돼요.</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORAGE_KEY = 'jeongimtokki-school-checklist-v1';
+  var BLOG = 'https://perseverance-growth.tistory.com/';
+
+  var CATS = [
+    {key:'winter', emoji:'❄️', label:'겨울방학'},
+    {key:'school', emoji:'🎒', label:'새학기 문구·가방'},
+    {key:'life',   emoji:'🧣', label:'겨울·생활'}
+  ];
+
+  function post(id, label){ return {url: BLOG + id, label: label}; }
+
+  var BASE_ITEMS = [
+    // ❄️ 겨울방학
+    {id:'w1', cat:'winter', title:'방학 생활계획표 만들기'},
+    {id:'w2', cat:'winter', title:'방학 숙제·일기장 챙기기'},
+    {id:'w3', cat:'winter', title:'집콕 놀이 키트 준비하기', link: post('147', '비즈·키링 DIY 세트 추천')},
+    {id:'w4', cat:'winter', title:'다이어리 꾸미기 세트 준비하기', link: post('148', '다꾸 세트 추천')},
+    {id:'w5', cat:'winter', title:'방학 특강·학원 시간표 확인하기'},
+    {id:'w6', cat:'winter', title:'도서관 가서 방학 책 빌려오기'},
+    {id:'w7', cat:'winter', title:'겨울 체험학습·캠핑 계획 세우기', link: post('143', '겨울 캠핑 옷차림')},
+    {id:'w8', cat:'winter', title:'치과·안과·소아과 검진 예약하기'},
+    {id:'w9', cat:'winter', title:'방학 중 핸드폰·TV 시간 약속 정하기'},
+
+    // 🎒 새학기 문구·가방
+    {id:'s1',  cat:'school', title:'필통·필기구 문구세트 준비하기', link: post('149', '산리오 문구세트')},
+    {id:'s2',  cat:'school', title:'책가방(가방) 크기·무게 확인하기'},
+    {id:'s3',  cat:'school', title:'실내화 주머니 준비하기'},
+    {id:'s4',  cat:'school', title:'실내화(학교 지정 색상) 준비하기'},
+    {id:'s5',  cat:'school', title:'알림장·공책 학교 안내대로 준비하기'},
+    {id:'s6',  cat:'school', title:'이름스티커·네임펜 챙기기'},
+    {id:'s7',  cat:'school', title:'색연필·사인펜·크레파스 챙기기'},
+    {id:'s8',  cat:'school', title:'지우개·자·가위·풀 챙기기'},
+    {id:'s9',  cat:'school', title:'물통·도시락 가방 준비하기'},
+    {id:'s10', cat:'school', title:'우산·우비 챙기기'},
+    {id:'s11', cat:'school', title:'교복·체육복·명찰 확인하기 (해당 시)'},
+    {id:'s12', cat:'school', title:'새 학기 등교 시간·학사일정 확인하기'},
+
+    // 🧣 겨울·생활
+    {id:'l1',  cat:'life', title:'가습기 물 갈고 물통 세척하기', link: post('140', '가습기 세척 주기')},
+    {id:'l2',  cat:'life', title:'우리 집 방 크기에 맞는 가습기인지 확인하기', link: post('155', '가습기 고르는 법')},
+    {id:'l3',  cat:'life', title:'한파에 아이 외출 옷차림 챙기기', link: post('143', '겨울 캠핑 옷차림')},
+    {id:'l4',  cat:'life', title:'핫팩·보온 물주머니 준비하기', link: post('136', '보온 물주머니 사용법')},
+    {id:'l5',  cat:'life', title:'아이 키즈 침낭·캠핑 장비 점검하기', link: post('144', '키즈 침낭 고르기')},
+    {id:'l6',  cat:'life', title:'차량 스노우체인·월동 준비 확인하기', link: post('137', '스노우체인 장착 위치')},
+    {id:'l7',  cat:'life', title:'캠핑 간다면 등유·난방 장치 점검하기', link: post('134', '캠핑 등유 보관')},
+    {id:'l8',  cat:'life', title:'캠핑장 매너타임·이용수칙 확인하기', link: post('135', '캠핑장 매너타임')},
+    {id:'l9',  cat:'life', title:'산에서 길 잃을 때 국가지점번호 알아 두기', link: post('154', '국가지점번호 뜻')},
+    {id:'l10', cat:'life', title:'사과는 다른 과일과 따로 보관하기', link: post('142', '사과 보관법')},
+    {id:'l11', cat:'life', title:'딸기는 먹기 직전에 씻기', link: post('132', '딸기 씻어 보관')},
+    {id:'l12', cat:'life', title:'우유 소비기한 확인하기', link: post('138', '우유 소비기한')},
+    {id:'l13', cat:'life', title:'계란은 냉장고 안쪽에 보관하기', link: post('133', '계란 보관법')},
+    {id:'l14', cat:'life', title:'한파주의보 기준 확인하기', link: post('139', '한파주의보 기준')},
+    {id:'l15', cat:'life', title:'상비약·감기약 유효기간 확인하기'},
+    {id:'l16', cat:'life', title:'겨울 해 지는 시간 확인하기', link: post('141', '동지 일몰시간')}
+  ];
+
+  // ---------- DOM ----------
+  var progressText = document.getElementById('progressText');
+  var progressFill = document.getElementById('progressFill');
+  var progressTrack = document.getElementById('progressTrack');
+  var listHost = document.getElementById('listHost');
+  var emptyMsg = document.getElementById('emptyMsg');
+  var emptyEmoji = document.getElementById('emptyEmoji');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptyDesc = document.getElementById('emptyDesc');
+  var hideCheckedToggle = document.getElementById('hideChecked');
+  var copyBtn = document.getElementById('copyBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var addForm = document.getElementById('addForm');
+  var addInput = document.getElementById('addInput');
+  var toastEl = document.getElementById('toast');
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+  // ---------- State ----------
+  var state = {checked:{}, custom:[]};
+  var currentTab = 'all';
+  var hideChecked = false;
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var parsed = JSON.parse(raw);
+      if(!parsed || typeof parsed !== 'object') return;
+      if(parsed.checked && typeof parsed.checked === 'object'){
+        Object.keys(parsed.checked).forEach(function(k){
+          if(parsed.checked[k]) state.checked[k] = true;
+        });
+      }
+      if(Array.isArray(parsed.custom)){
+        parsed.custom.forEach(function(it){
+          if(it && typeof it.id === 'string' && typeof it.title === 'string' &&
+             CATS.some(function(c){ return c.key === it.cat; })){
+            state.custom.push({id: it.id, cat: it.cat, title: String(it.title).slice(0, 60), custom: true});
+          }
+        });
+      }
+    }catch(e){ /* localStorage unavailable or corrupted: start fresh */ }
+  }
+
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }catch(e){ /* ignore (private mode / quota) */ }
+  }
+
+  function allItems(){
+    return BASE_ITEMS.concat(state.custom);
+  }
+
+  function catLabel(key){
+    for(var i=0;i<CATS.length;i++){ if(CATS[i].key === key) return CATS[i]; }
+    return {key:key, emoji:'🐰', label:'기타'};
+  }
+
+  // ---------- Render ----------
+  function render(){
+    var items = allItems();
+    var total = items.length;
+    var done = items.filter(function(it){ return !!state.checked[it.id]; }).length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+
+    progressText.textContent = '전체 ' + total + '개 중 ' + done + '개 완료 · ' + pct + '%';
+    progressFill.style.width = pct + '%';
+    progressTrack.setAttribute('aria-valuenow', String(pct));
+
+    tabBtns.forEach(function(btn){
+      var t = btn.getAttribute('data-tab');
+      var isActive = (t === currentTab);
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      var catItems = (t === 'all') ? items : items.filter(function(it){ return it.cat === t; });
+      var catDone = catItems.filter(function(it){ return !!state.checked[it.id]; }).length;
+      btn.querySelector('.tab-count').textContent = catDone + '/' + catItems.length;
+    });
+
+    listHost.innerHTML = '';
+    var shownCount = 0;
+    var shownUnchecked = 0;
+
+    CATS.forEach(function(cat){
+      if(currentTab !== 'all' && currentTab !== cat.key) return;
+      var catItems = items.filter(function(it){ return it.cat === cat.key; });
+      var catDone = catItems.filter(function(it){ return !!state.checked[it.id]; }).length;
+      var visible = hideChecked
+        ? catItems.filter(function(it){ return !state.checked[it.id]; })
+        : catItems;
+
+      if(currentTab === 'all' && visible.length === 0) return;
+
+      var sec = document.createElement('section');
+      sec.className = 'cat';
+      sec.setAttribute('aria-label', cat.label);
+
+      var head = document.createElement('h2');
+      head.className = 'cat-head';
+      var emoji = document.createElement('span');
+      emoji.className = 'cat-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = cat.emoji;
+      var name = document.createElement('span');
+      name.textContent = cat.label;
+      var count = document.createElement('span');
+      count.className = 'cat-count';
+      count.textContent = catDone + '/' + catItems.length;
+      head.appendChild(emoji);
+      head.appendChild(name);
+      head.appendChild(count);
+      sec.appendChild(head);
+
+      var ul = document.createElement('ul');
+      ul.className = 'list';
+
+      visible.forEach(function(it){
+        ul.appendChild(buildItem(it));
+        shownCount++;
+        if(!state.checked[it.id]) shownUnchecked++;
+      });
+
+      sec.appendChild(ul);
+      listHost.appendChild(sec);
+    });
+
+    if(shownCount === 0){
+      emptyMsg.hidden = false;
+      if(total === 0){
+        emptyEmoji.textContent = '🐰';
+        emptyTitle.textContent = '아직 항목이 없어요';
+        emptyDesc.textContent = '위 입력창에서 우리 학교 준비물을 직접 추가해 보세요.';
+      } else if(hideChecked && shownUnchecked === 0){
+        emptyEmoji.textContent = '🎉';
+        emptyTitle.textContent = '안 챙긴 준비물이 없어요!';
+        emptyDesc.textContent = '이 탭의 준비물을 전부 챙겼어요. 깡충깡충!';
+      } else {
+        emptyEmoji.textContent = '📝';
+        emptyTitle.textContent = '보여 줄 항목이 없어요';
+        emptyDesc.textContent = '다른 탭을 눌러 보거나 위에서 준비물을 추가해 보세요.';
+      }
+    }else{
+      emptyMsg.hidden = true;
+    }
+  }
+
+  function buildItem(it){
+    var li = document.createElement('li');
+    li.className = 'item' + (state.checked[it.id] ? ' done' : '');
+    li.setAttribute('data-id', it.id);
+
+    var row = document.createElement('div');
+    row.className = 'item-row';
+
+    var label = document.createElement('label');
+    label.className = 'item-main';
+
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.className = 'item-check';
+    cb.checked = !!state.checked[it.id];
+    cb.setAttribute('aria-label', it.title);
+    cb.addEventListener('change', function(){
+      if(cb.checked) state.checked[it.id] = true;
+      else delete state.checked[it.id];
+      saveState();
+      render();
+    });
+
+    var title = document.createElement('span');
+    title.className = 'item-title';
+    title.textContent = it.title;
+
+    label.appendChild(cb);
+    label.appendChild(title);
+    row.appendChild(label);
+
+    if(it.custom){
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'item-del';
+      del.setAttribute('aria-label', '‘' + it.title + '’ 삭제');
+      del.textContent = '✕';
+      del.addEventListener('click', function(){
+        state.custom = state.custom.filter(function(c){ return c.id !== it.id; });
+        delete state.checked[it.id];
+        saveState();
+        render();
+        toast('항목을 삭제했어요');
+      });
+      row.appendChild(del);
+    }
+
+    li.appendChild(row);
+
+    if(it.link){
+      var a = document.createElement('a');
+      a.className = 'item-link';
+      a.href = it.link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = it.link.label;
+      li.appendChild(a);
+    }
+
+    return li;
+  }
+
+  // ---------- Toast ----------
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
+  }
+
+  // ---------- Copy ----------
+  function buildCopyText(){
+    var items = allItems();
+    var total = items.length;
+    var done = items.filter(function(it){ return !!state.checked[it.id]; }).length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var lines = [];
+    lines.push('🐰 정임토끼 새학기·겨울방학 준비물 체크리스트');
+    lines.push('전체 ' + total + '개 중 ' + done + '개 완료 · ' + pct + '%');
+
+    var count = 0;
+    CATS.forEach(function(cat){
+      if(currentTab !== 'all' && currentTab !== cat.key) return;
+      var vis = items.filter(function(it){ return it.cat === cat.key; });
+      if(hideChecked) vis = vis.filter(function(it){ return !state.checked[it.id]; });
+      if(vis.length === 0) return;
+      lines.push('');
+      lines.push('[' + cat.emoji + ' ' + cat.label + ']');
+      vis.forEach(function(it){
+        lines.push((state.checked[it.id] ? '✅' : '⬜') + ' ' + it.title);
+        count++;
+      });
+    });
+
+    if(count === 0){
+      lines.push('');
+      lines.push(hideChecked ? '안 챙긴 준비물이 없어요! 전부 챙겼어요 🎉' : '아직 항목이 없어요.');
+    }
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(!ok) throw new Error('copy failed');
+  }
+
+  copyBtn.addEventListener('click', function(){
+    var text = buildCopyText();
+    var successMsg = '결과를 복사했어요! 카톡·메모장에 붙여넣어 보세요 🐰';
+
+    function done(){
+      toast(successMsg);
+    }
+    function fail(){
+      try{
+        fallbackCopy(text);
+        done();
+      }catch(e){
+        toast('복사가 안 됐어요. 목록을 길게 눌러 복사해 주세요');
+      }
+    }
+
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done).catch(fail);
+    }else{
+      fail();
+    }
+  });
+
+  // ---------- Reset ----------
+  resetBtn.addEventListener('click', function(){
+    if(!window.confirm('체크한 내용과 직접 추가한 항목을 모두 초기화할까요?')) return;
+    state = {checked:{}, custom:[]};
+    hideChecked = false;
+    hideCheckedToggle.checked = false;
+    saveState();
+    render();
+    toast('초기화했어요');
+  });
+
+  // ---------- Add / delete custom items ----------
+  addForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = addInput.value.replace(/\s+/g, ' ').trim();
+    if(!title){
+      addInput.focus();
+      toast('추가할 준비물을 적어 주세요 🐰');
+      return;
+    }
+    var picked = addForm.querySelector('input[name="addCat"]:checked');
+    var cat = (picked && picked.value) || 'school';
+    var item = {
+      id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      cat: cat,
+      title: title.slice(0, 40),
+      custom: true
+    };
+    state.custom.push(item);
+    saveState();
+    currentTab = cat;
+    addInput.value = '';
+    render();
+    toast('‘' + item.title + '’ 항목을 추가했어요');
+    addInput.focus();
+  });
+
+  // ---------- Tabs / filter ----------
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTab = btn.getAttribute('data-tab');
+      render();
+    });
+  });
+
+  hideCheckedToggle.addEventListener('change', function(){
+    hideChecked = hideCheckedToggle.checked;
+    render();
+  });
+
+  // ---------- Init ----------
+  loadState();
+  render();
+})();
+</script>
+</body>
+</html>
